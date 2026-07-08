@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1B3A4B">
+<title>PromptForge — Build Professional AI Prompts</title>
+<meta name="description" content="Turn any task into a structured, professional AI prompt — for beginners, intermediates, and professionals.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2218%22 fill=%22%231B3A4B%22/><path d=%22M25 70 L50 25 L75 70 M35 55 L65 55%22 stroke=%22%23C9A227%22 stroke-width=%226%22 fill=%22none%22 stroke-linecap=%22square%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-level="beginner">
+
+<div class="grid-overlay" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="brand">
+    <span class="brand-mark">⟟</span>
+    <div class="brand-text">
+      <span class="brand-name">PromptForge</span>
+      <span class="brand-tag">drafting table for AI instructions</span>
+    </div>
+  </div>
+  <div class="header-meta">
+    <span id="draft-counter">DRAFT NO. 001</span>
+  </div>
+</header>
+
+<div class="level-bar">
+  <div class="level-bar-inner">
+    <span class="level-label">Your prompt-engineering level:</span>
+    <div class="level-switch" id="level-switch" role="tablist" aria-label="Experience level">
+      <button type="button" class="level-btn active" data-level="beginner" role="tab" aria-selected="true">Beginner</button>
+      <button type="button" class="level-btn" data-level="intermediate" role="tab" aria-selected="false">Intermediate</button>
+      <button type="button" class="level-btn" data-level="professional" role="tab" aria-selected="false">Professional</button>
+    </div>
+  </div>
+  <p class="level-note" id="level-note">Beginner mode: every field is explained. Turn it up as you get comfortable.</p>
+</div>
+
+<main class="workspace">
+
+  <section class="panel input-panel" aria-labelledby="form-title">
+    <h1 id="form-title">Describe the task</h1>
+    <p class="panel-sub">Fill in the spec. PromptForge drafts the finished prompt on the right.</p>
+
+    <form id="prompt-form">
+
+      <label class="field">
+        <span class="field-label">01 — What do you need the AI to do?</span>
+        <textarea id="task" rows="4" placeholder="e.g. Write a WhatsApp outreach message for Port Harcourt restaurant owners offering a free trial of my SEO service" required></textarea>
+        <p class="hint">Be specific: what should exist when this is done? Vague tasks produce vague prompts.</p>
+      </label>
+
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">02 — Domain</span>
+          <select id="domain">
+            <option value="general">General</option>
+            <option value="technical-writing">Technical writing</option>
+            <option value="coding-dev">Coding / development</option>
+            <option value="business-strategy">Business / strategy</option>
+            <option value="marketing-seo">Marketing / SEO</option>
+            <option value="design-uiux">Design / UI-UX</option>
+            <option value="data-analysis">Data analysis</option>
+            <option value="creative-content">Creative content</option>
+          </select>
+          <p class="hint">This sets the "role" the AI plays — a domain expert answers differently than a generalist.</p>
+        </label>
+
+        <label class="field">
+          <span class="field-label">03 — Target AI</span>
+          <select id="target-model">
+            <option value="generic">Generic / not sure</option>
+            <option value="claude">Claude</option>
+            <option value="chatgpt">ChatGPT</option>
+            <option value="gemini">Gemini</option>
+          </select>
+          <p class="hint">Claude follows XML-tagged prompts especially well. Other models do better with plain markdown.</p>
+        </label>
+      </div>
+
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">04 — Tone</span>
+          <select id="tone">
+            <option value="direct-confident">Direct &amp; confident</option>
+            <option value="formal">Formal</option>
+            <option value="conversational">Conversational</option>
+            <option value="persuasive">Persuasive</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">05 — Output format</span>
+          <select id="format">
+            <option value="plain-prose">Plain prose</option>
+            <option value="bullet-points">Bullet points</option>
+            <option value="numbered-steps">Numbered steps</option>
+            <option value="table">Table</option>
+            <option value="code-block">Code block</option>
+            <option value="json">JSON</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="field-row">
+        <label class="field">
+          <span class="field-label">06 — Length</span>
+          <select id="length">
+            <option value="no-limit">No limit</option>
+            <option value="short">Short</option>
+            <option value="medium">Medium</option>
+            <option value="long">Long / in-depth</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">07 — Audience / context <span class="optional">(optional)</span></span>
+          <input id="audience" type="text" placeholder="e.g. small business owners with no technical background">
+        </label>
+      </div>
+
+      <label class="field" data-min-level="intermediate">
+        <span class="field-label">08 — Success criteria <span class="optional">(optional)</span></span>
+        <input id="success" type="text" placeholder="e.g. a business owner reads it in under 20 seconds and knows what to reply">
+        <p class="hint">Naming what "good" looks like gives the AI a target to check its own answer against.</p>
+      </label>
+
+      <fieldset class="field constraints-set">
+        <legend class="field-label">09 — Constraints <span class="optional">(add as many as you want)</span></legend>
+        <p class="hint">Rules the output must follow. Click a suggestion to add it, or type your own.</p>
+        <div class="chip-suggestions" id="constraint-suggestions"></div>
+        <div class="chip-list" id="constraint-chips"></div>
+        <div class="chip-input-row">
+          <input type="text" id="constraint-input" placeholder="Type a custom constraint and press Enter…">
+          <button type="button" class="chip-add-btn" id="constraint-add-btn">Add</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="field constraints-set" data-min-level="intermediate">
+        <legend class="field-label">10 — Things to avoid <span class="optional">(add as many as you want)</span></legend>
+        <p class="hint">Explicit "don't do this" instructions. Just as useful as constraints, in the opposite direction.</p>
+        <div class="chip-suggestions" id="avoid-suggestions"></div>
+        <div class="chip-list" id="avoid-chips"></div>
+        <div class="chip-input-row">
+          <input type="text" id="avoid-input" placeholder="Type something to avoid and press Enter…">
+          <button type="button" class="chip-add-btn" id="avoid-add-btn">Add</button>
+        </div>
+      </fieldset>
+
+      <label class="toggle-row" data-min-level="intermediate">
+        <input type="checkbox" id="reasoning-mode">
+        <span>Ask the AI to think step-by-step before answering</span>
+      </label>
+
+      <label class="toggle-row" data-min-level="professional">
+        <input type="checkbox" id="xml-mode">
+        <span>Structure with XML tags (recommended for Claude)</span>
+      </label>
+
+      <fieldset class="field constraints-set" data-min-level="professional" id="examples-block">
+        <legend class="field-label">11 — Few-shot examples <span class="optional">(optional, advanced)</span></legend>
+        <p class="hint">Show the AI 1–2 example input/output pairs. Nothing steers quality faster than a good example.</p>
+        <div id="examples-list"></div>
+        <button type="button" class="ghost-btn" id="add-example-btn">+ Add example</button>
+      </fieldset>
+
+      <button type="submit" class="draft-btn">Draft the prompt</button>
+    </form>
+  </section>
+
+  <section class="panel output-panel" aria-labelledby="output-title">
+    <div class="output-head">
+      <h2 id="output-title">Finished prompt</h2>
+      <div class="output-actions">
+        <button id="copy-btn" class="ghost-btn" disabled>Copy</button>
+        <button id="download-btn" class="ghost-btn" disabled>Download</button>
+        <button id="save-btn" class="ghost-btn" disabled>Save</button>
+      </div>
+    </div>
+    <p class="hint output-hint">You can edit the drafted prompt directly below before copying it.</p>
+
+    <div class="spec-sheet" id="spec-sheet">
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+      <pre id="output-text" class="output-text" contenteditable="true" spellcheck="false">Fill in the form and press &ldquo;Draft the prompt&rdquo; — your finished prompt appears here, editable, ready to paste into any AI.</pre>
+      <div class="stamp" id="stamp">DRAFTED</div>
+    </div>
+
+    <div class="history-block">
+      <div class="history-head">
+        <h3>Saved prompts</h3>
+        <button id="clear-history" class="text-btn">Clear all</button>
+      </div>
+      <ul id="history-list" class="history-list"></ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <span>PromptForge — built for freelancers who ship. Works offline once installed.</span>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
